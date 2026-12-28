@@ -3,7 +3,6 @@
 :root {
   --ground: #131417; --sheet: #1b1d22; --line: #3a3d46; --dim: #a9adb8; --chalk: #f3f2ec; --ink: #15161a;
   --gold: #f0b840; --cobalt: #2f50d8;
-  --l0: #25272e; --l1: #5b4a22; --l2: #92722a; --l3: #c79733; --l4: #ffd05c;
   color-scheme: dark;
 }
 @theme inline {
@@ -42,8 +41,6 @@
 .strip { animation: strip 100s linear infinite; }
 @keyframes strip { to { transform: translateX(-50%); } }
 
-.day { opacity: 0; transform: scale(.2); transform-box: fill-box; transform-origin: center; transition: opacity .35s, transform .35s cubic-bezier(.2, 1.4, .4, 1); }
-.day-in { opacity: 1; transform: none; }
 
 /* The ring that follows the mouse */
 .ring-cursor { position: fixed; left: 0; top: 0; z-index: 60; display: grid; place-items: center; pointer-events: none; opacity: 0; border: 2px solid var(--gold); transition: opacity .2s, background-color .2s; will-change: transform; }
