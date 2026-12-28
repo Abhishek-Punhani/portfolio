@@ -67,6 +67,26 @@
 .print + .print { animation-delay: .35s; }
 @keyframes print { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -5% -10% 0); } }
 
+/* Greetings: outline first, then ink, then fade for the next one. On नमस्ते the hands come together. */
+.greet { animation: greet-out .3s ease-in forwards; }
+@keyframes greet-out { to { opacity: 0; transform: translateY(-6px); } }
+.greet-word { font: 700 56px Kalam, cursive; fill: currentColor; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 240; animation: greet-draw 1.3s .1s cubic-bezier(.5, 0, .3, 1) backwards, greet-ink .4s .9s ease-out backwards; }
+@keyframes greet-draw { from { stroke-dashoffset: 240; } }
+@keyframes greet-ink { from { fill: transparent; } }
+.hand-pop { --move: wave 1.5s; transform-origin: 55% 95%; animation: hand-pop .35s .9s cubic-bezier(.2, 1.4, .4, 1) backwards, var(--move) 1.25s ease-in-out; }
+.hand-rock { --move: rock 1.3s; }
+.hand-thumb { --move: thumb 1.2s; transform-origin: 15% 90%; }
+@keyframes hand-pop { from { opacity: 0; transform: translateY(10px) scale(.5); } }
+@keyframes wave { 0%, 100% { transform: none; } 12%, 44%, 76% { transform: rotate(20deg); } 28%, 60% { transform: rotate(-14deg); } }
+@keyframes rock { 0%, 40%, 80%, 100% { transform: none; } 20%, 60% { transform: translateY(5px) rotate(-10deg); } }
+@keyframes thumb { 0%, 100% { transform: none; } 30% { transform: rotate(-22deg) scale(1.12); } 60% { transform: rotate(7deg); } }
+.hand-l, .hand-r { transform-origin: 32px 58px; animation: hand-l .7s 1.2s cubic-bezier(.3, 0, .2, 1) backwards; }
+.hand-r { animation-name: hand-r; }
+@keyframes hand-l { from { opacity: 0; transform: translateX(-12px) rotate(-16deg); } }
+@keyframes hand-r { from { opacity: 0; transform: translateX(12px) rotate(16deg); } }
+.hand-rays { animation: hand-rays .4s 1.9s ease-out backwards; }
+@keyframes hand-rays { from { opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 0s !important; transition-delay: 0s !important; }

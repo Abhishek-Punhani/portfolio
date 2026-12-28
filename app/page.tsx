@@ -7,6 +7,7 @@ import { Glyph } from "@/components/glyphs";
 import { Island } from "@/components/island";
 import { Keyboard } from "@/components/keyboard";
 import { LanyardStage } from "@/components/lanyard-stage";
+import { Greeting } from "@/components/greeting";
 import { Strip } from "@/components/strip";
 import { SayHi } from "@/components/say-hi";
 import { Shell } from "@/components/shell";
@@ -61,6 +62,7 @@ export default function Home() {
                   {me.resume && <a className="btn" href={me.resume}>Resume</a>}
                   <a className="btn" href={me.github}>GitHub</a>
                 </div>
+                <Greeting />
               </div>
               <div className="h-[470px] lg:hidden" />
             </div>
