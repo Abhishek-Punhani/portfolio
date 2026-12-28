@@ -214,5 +214,43 @@ function RoomCall() {
   );
 }
 
-export const figures = { room: RoomCall, lyrics: LyricIsland, pipeline: Pipeline, grounding: Grounding, plinko: Plinko, chat: Chat };
+/* DRDO: every dot is one frame. All 470 light up in one real second. */
+function Frames() {
+  const ref = useRef<HTMLCanvasElement>(null), out = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const cv = ref.current!, c = cv.getContext("2d")!, C = 47, R = 10, N = C * R;
+    let raf = 0, seen = false, start = 0;
+    const paint = (n: number) => {
+      const d = Math.min(2, devicePixelRatio), W = cv.clientWidth, H = cv.clientHeight, s = W / C;
+      if (cv.width !== Math.round(W * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
+      c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);
+      for (let i = 0; i < N; i++) {
+        const x = Math.floor(i / R), y = i % R;
+        c.fillStyle = i >= n ? "#343842" : n < N && n - i < 30 ? "#f3f2ec" : "#f0b840";
+        c.fillRect(x * s + s * 0.14, y * (H / R) + (H / R) * 0.14, s * 0.72, (H / R) * 0.72);
+      }
+      if (out.current) out.current.textContent = String(n);
+    };
+    const loop = (t: number) => {
+      start ||= t;
+      const p = (t - start) % 2400; // one second of frames, then a pause to read it
+      paint(Math.min(N, Math.floor((p / 1000) * N)));
+      raf = seen ? requestAnimationFrame(loop) : 0;
+    };
+    const still = reduced();
+    const ro = new ResizeObserver(() => { if (still || !raf) paint(N); });
+    ro.observe(cv);
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; start = 0; if (seen && !raf && !still) raf = requestAnimationFrame(loop); });
+    io.observe(cv);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };
+  }, []);
+  return (
+    <div className="flex aspect-[1200/630] flex-col justify-between bg-sheet p-4 sm:p-5">
+      <p className="flex items-baseline gap-3"><span ref={out} className="min-w-[3ch] font-display text-5xl leading-none font-semibold tabular-nums">470</span><span className="text-dim">frames in one second</span></p>
+      <canvas ref={ref} role="img" aria-label="470 dots, one for each frame, lighting up within one second" className="block h-[52%] w-full" />
+    </div>
+  );
+}
+
+export const figures = { frames: Frames, room: RoomCall, lyrics: LyricIsland, pipeline: Pipeline, grounding: Grounding, plinko: Plinko, chat: Chat };
 export type FigureName = keyof typeof figures;

@@ -33,7 +33,7 @@ function Shot({ w, i }: { w: Pinned; i: number }) {
   const frame = "block overflow-hidden rounded-2xl border-[7px] border-chalk bg-chalk transition-transform duration-300 ease-out group-hover:-translate-y-2";
   return (
     <motion.article initial={{ opacity: 0.001, y: 60, rotate: 0 }} whileInView={{ opacity: 1, y: 0, rotate: Live ? sway[i % 6] / 2 : sway[i % 6] }}
-      viewport={{ once: true, amount: 0.15 }} transition={{ type: "spring", stiffness: 90, damping: 16 }} className="group">
+      viewport={{ once: true, amount: 0.15 }} transition={{ type: "spring", stiffness: 90, damping: 16 }} className="group" style={{ order: i }}>
       {Live ? <div className={frame}><Live /></div>
         : <a href={w.url} tabIndex={-1} aria-hidden data-cursor="Open" className={frame}><img src={w.image} alt="" loading="lazy" className="block aspect-[1200/630] w-full object-cover object-top" /></a>}
       <div className="mt-5 flex items-baseline justify-between gap-4 px-2">
@@ -50,11 +50,11 @@ export function Drift() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.4", "end 0.75"] });
   const col = (odd: number) => pinned.map((w, i) => [w, i] as const).filter(([, i]) => i % 2 === odd);
   return (
-    <div ref={ref} className="lg:grid lg:grid-cols-[minmax(0,1fr)_256px_minmax(0,1fr)] lg:gap-x-8 min-[1400px]:-mx-6 min-[1400px]:gap-x-10">
-      <div className="mb-14 flex flex-col items-center max-sm:*:odd:self-start max-sm:*:even:self-end max-sm:*:not-first:-mt-10 sm:flex-row sm:justify-center sm:*:not-first:-ml-8 lg:hidden">{notes.map((_, i) => <Note key={i} i={i} />)}</div>
-      <div className="grid content-start gap-14 lg:gap-28">{col(0).map(([w, i]) => <Shot key={w.name} w={w} i={i} />)}</div>
+    <div ref={ref} className="flex flex-col gap-14 lg:grid lg:gap-y-0 lg:grid-cols-[minmax(0,1fr)_256px_minmax(0,1fr)] lg:gap-x-8 min-[1400px]:-mx-6 min-[1400px]:gap-x-10">
+      <div className="flex flex-col items-center max-sm:*:odd:self-start max-sm:*:even:self-end max-sm:*:not-first:-mt-10 sm:flex-row sm:justify-center sm:*:not-first:-ml-8 lg:hidden">{notes.map((_, i) => <Note key={i} i={i} />)}</div>
+      <div className="contents content-start lg:grid lg:gap-28">{col(0).map(([w, i]) => <Shot key={w.name} w={w} i={i} />)}</div>
       <div className="hidden lg:order-none lg:block"><div className="sticky top-[calc(50vh-104px)] h-52">{notes.map((_, i) => <Peel key={i} i={i} p={scrollYProgress} />)}</div></div>
-      <div className="mt-14 grid content-start gap-14 lg:mt-56 lg:gap-28">{col(1).map(([w, i]) => <Shot key={w.name} w={w} i={i} />)}</div>
+      <div className="contents content-start lg:mt-56 lg:grid lg:gap-28">{col(1).map(([w, i]) => <Shot key={w.name} w={w} i={i} />)}</div>
     </div>
   );
 }
