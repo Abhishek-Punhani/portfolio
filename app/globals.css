@@ -45,11 +45,18 @@
 .day { opacity: 0; transform: scale(.2); transform-box: fill-box; transform-origin: center; transition: opacity .35s, transform .35s cubic-bezier(.2, 1.4, .4, 1); }
 .day-in { opacity: 1; transform: none; }
 
+/* The ring that follows the mouse */
+.ring-cursor { position: fixed; left: 0; top: 0; z-index: 60; display: grid; place-items: center; pointer-events: none; opacity: 0; border: 2px solid var(--gold); transition: opacity .2s, background-color .2s; will-change: transform; }
+.ring-cursor[data-kind="link"] { background: rgb(240 184 64 / .16); }
+.ring-cursor[data-kind="word"] { background: var(--gold); color: var(--ink); font-weight: 600; font-size: 15px; }
+
 /* Small loops inside the project cards */
 .eq { animation: eq .9s ease-in-out infinite alternate; }
 .typing { animation: typing .5s ease-in-out infinite alternate; }
 .ring-call { animation: ring-call 1.1s ease-out infinite; }
 .say { animation: say .28s cubic-bezier(.16, 1, .3, 1) backwards; }
+.blink { animation: blink 1.1s steps(2, jump-none) infinite; }
+@keyframes blink { to { opacity: 0; } }
 @keyframes eq { from { transform: scaleY(.25); } }
 @keyframes typing { to { transform: translateY(-5px); opacity: .5; } }
 @keyframes ring-call { from { box-shadow: 0 0 0 0 rgb(53 181 106 / .6); } to { box-shadow: 0 0 0 12px rgb(53 181 106 / 0); } }

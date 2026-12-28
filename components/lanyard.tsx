@@ -83,7 +83,8 @@ function Band({ card: cardTex, strap, offset }: { card: THREE.Texture; strap: TH
   useEffect(() => {
     if (!hovered) return;
     document.body.style.cursor = dragged ? "grabbing" : "grab";
-    return () => { document.body.style.cursor = ""; };
+    document.body.dataset.cursor = "Swing"; // the word in the ring
+    return () => { document.body.style.cursor = ""; delete document.body.dataset.cursor; };
   }, [hovered, dragged]);
 
   useFrame((state, delta) => {

@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
 import { AnnDemo } from "@/components/ann-demo";
 import { Contributions } from "@/components/contributions";
+import { Cursor } from "@/components/cursor";
 import { Ending } from "@/components/ending";
 import { Glyph } from "@/components/glyphs";
 import { Island } from "@/components/island";
+import { Keyboard } from "@/components/keyboard";
 import { LanyardStage } from "@/components/lanyard-stage";
 import { Strip } from "@/components/strip";
 import { SayHi } from "@/components/say-hi";
@@ -41,6 +43,7 @@ export default function Home() {
   return (
     <>
       <Island />
+      <Cursor />
       <main className="mx-auto max-w-[1240px] px-5 pb-24 sm:px-8">
         <header className="relative lg:h-dvh lg:min-h-[680px]">
           <div className="relative pt-24 lg:h-full lg:pb-10">
@@ -55,6 +58,7 @@ export default function Home() {
                 <p className="mt-5 text-dim">IIT (BHU) Varanasi, GMT +5:30</p>
                 <div className="mt-8 flex flex-wrap gap-3 *:pointer-events-auto">
                   <a className="btn btn-solid" href="#work">See the work</a>
+                  {me.resume && <a className="btn" href={me.resume}>Resume</a>}
                   <a className="btn" href={me.github}>GitHub</a>
                 </div>
               </div>
@@ -115,9 +119,10 @@ export default function Home() {
           <div className="mt-20 grid gap-7"><System s={systems.shell} /><Shell /></div>
         </Section>
 
-        <div className="pt-28 sm:pt-40">
-          <h2 className="mb-12 text-3xl sm:text-4xl">Tools and scores</h2>
-          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div id="tools" className="pt-28 sm:pt-40">
+          <h2 className="mb-6 text-3xl sm:text-4xl">Tools and scores</h2>
+          <Keyboard />
+          <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {stack.map((s) => <div key={s.name}><dt className="font-hand text-xl text-gold">{s.name}</dt><dd className="mt-2">{s.items.join(", ")}</dd></div>)}
           </dl>
           <div className="mt-16 grid gap-x-10 gap-y-10 sm:grid-cols-3">

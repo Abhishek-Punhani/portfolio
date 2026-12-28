@@ -35,7 +35,7 @@ function Shot({ w, i }: { w: Pinned; i: number }) {
     <motion.article initial={{ opacity: 0.001, y: 60, rotate: 0 }} whileInView={{ opacity: 1, y: 0, rotate: Live ? sway[i % 6] / 2 : sway[i % 6] }}
       viewport={{ once: true, amount: 0.15 }} transition={{ type: "spring", stiffness: 90, damping: 16 }} className="group">
       {Live ? <div className={frame}><Live /></div>
-        : <a href={w.url} tabIndex={-1} aria-hidden className={frame}><img src={w.image} alt="" loading="lazy" className="block aspect-[1200/630] w-full object-cover object-top" /></a>}
+        : <a href={w.url} tabIndex={-1} aria-hidden data-cursor="Open" className={frame}><img src={w.image} alt="" loading="lazy" className="block aspect-[1200/630] w-full object-cover object-top" /></a>}
       <div className="mt-5 flex items-baseline justify-between gap-4 px-2">
         <h3 className="text-2xl">{w.url ? <a href={w.url} className="transition-colors hover:text-gold group-hover:text-gold">{w.name}</a> : w.name}</h3><span className="text-dim">{w.lang}</span>
       </div>
@@ -69,7 +69,7 @@ export function Mat() {
   return (
     <div className="relative rounded-[28px] border-2 border-chalk/70 bg-sheet p-5 sm:p-10">
       <div aria-hidden className="grid-paper absolute inset-3 rounded-[18px]" />
-      <ul ref={mat} className="relative grid gap-5 sm:grid-cols-2 sm:gap-7 xl:grid-cols-3">
+      <ul ref={mat} data-cursor="Drag" className="relative grid gap-5 sm:grid-cols-2 sm:gap-7 xl:grid-cols-3">
         {stickers.map((s, i) => (
           <motion.li key={s.name} drag={fine} dragConstraints={mat} dragElastic={0.12} dragMomentum={false} whileDrag={{ scale: 1.05 }}
             onDragStart={() => { dragged.current = true; setPile((p) => [...p.filter((n) => n !== s.name), s.name]); }} onDragEnd={() => setTimeout(() => { dragged.current = false; }, 50)}

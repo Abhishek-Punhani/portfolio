@@ -9,6 +9,8 @@ export const me = {
   email: "punhani.manavabhi@gmail.com",
   github: "https://github.com/Abhishek-Punhani",
   linkedin: "https://linkedin.com/in/abhishek-punhani",
+  // Put the PDF in public/ and set "/resume.pdf", or paste a link. The Resume button shows once this is set.
+  resume: null as string | null,
   // Put a photo in public/ and set e.g. "/me.jpg" to show it on the ID card.
   photo: null as string | null,
 };
@@ -21,6 +23,7 @@ export const sections = [
   { id: "work", label: "Work" },
   { id: "github", label: "GitHub" },
   { id: "systems", label: "Systems" },
+  { id: "tools", label: "Tools" },
   { id: "contact", label: "Contact" },
 ];
 

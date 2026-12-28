@@ -6,4 +6,4 @@
 - `.github/workflows/site.yml` publishes to GitHub Pages on every push to `main`, and once a day with fresh GitHub numbers.
 - For a photo on the ID card, put it in `public/` and set `me.photo`.
 
-Credits: the lanyard is based on React Bits' Lanyard, the island on cult-ui's Dynamic Island, and the number ticker and animated beams are from Magic UI.
+Credits: the cursor and keyboard are inspired by nareshkhatri.dev, the logos are from Simple Icons, the lanyard is based on React Bits' Lanyard, the island on cult-ui's Dynamic Island, and the number ticker and animated beams are from Magic UI.
