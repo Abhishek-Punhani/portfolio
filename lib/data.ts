@@ -33,7 +33,7 @@ export const notes = ["Build the thing you wish you had.", "Your data stays on y
 // A card shows either a screenshot (image) or one of the live pictures in components/figures.tsx.
 export type Pinned = { name: string; what: string; lang: string; url?: string; image?: string; figure?: FigureName; button?: string };
 export const pinned: Pinned[] = [
-  { name: "DRDO", lang: "Edge AI", what: "Real-time image recognition for a DRDO lab, on a board that fits in your hand. 470+ frames a second at 94.13% accuracy.", figure: "frames" },
+  { name: "FPGA Aerial Target Classification", lang: "FPGA", what: "Spots aerial targets on a Kria KV260 board at 470+ frames a second, with 94.13% accuracy. Built for DRDO's DYSL-CT lab.", figure: "frames" },
   { name: "AgentInvest", lang: "Python", what: "Quant research and trading for 500+ symbols, from price to decision in under 100 ms. QuantStream runs the same code on old files and live feeds.", url: gh("agentinvest"), figure: "pipeline" },
   { name: "GeoNLI", lang: "Python", what: "Ask a satellite image a question in plain words. Fine-tuned Qwen3-VL and SAM3 answer it or outline it, with no internet needed.", figure: "grounding" },
   { name: "onceenv", lang: "Go", what: "Set a secret once and use it in every project, with your team, and in every Kubernetes cluster.", url: "https://abhishek-punhani.github.io/onceenv/", image: "/work/onceenv.jpg" },

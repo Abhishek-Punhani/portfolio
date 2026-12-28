@@ -214,7 +214,7 @@ function RoomCall() {
   );
 }
 
-/* DRDO: every dot is one frame. All 470 light up in one real second. */
+/* FPGA classifier: every dot is one frame. All 470 light up in one real second. */
 function Frames() {
   const ref = useRef<HTMLCanvasElement>(null), out = useRef<HTMLSpanElement>(null);
   useEffect(() => {
