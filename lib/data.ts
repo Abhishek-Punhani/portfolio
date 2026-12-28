@@ -24,6 +24,7 @@ export const sections = [
   { id: "github", label: "GitHub" },
   { id: "systems", label: "Systems" },
   { id: "tools", label: "Tools" },
+  { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -87,11 +88,17 @@ export const stack = [
 ];
 
 export const record: { what: string; value: number; decimals?: number; suffix?: string; note: string }[] = [
-  { what: "Codeforces", value: 1648, note: "Expert" },
-  { what: "CodeChef", value: 1623, note: "Global rank 70 in Starters 190" },
+  { what: "Codeforces", value: 1648, note: "Expert, rank 364 in Round 998 (Div. 3)" },
+  { what: "CodeChef", value: 1623, note: "3 stars, global rank 70 in Starters 190" },
+  { what: "LeetCode", value: 1663, note: "Contest rating" },
   { what: "CGPA", value: 9.17, decimals: 2, note: "Out of 10, IIT (BHU)" },
 ];
 
-export const awards = ["Bronze, BNY Mini-Hackathon 2026", "Finalist, Sarvam AI and SLCR FLOWCODE", "Inter IIT Tech Meet: Dream11 (13.0) and Pathway (14.0)"];
+export const awards: { name: string; items: string[] }[] = [
+  { name: "Hackathons", items: ["Bronze, BNY Mini-Hackathon 2026", "Finalist, Sarvam AI", "Finalist, SLCR FLOWCODE"] },
+  { name: "Inter IIT Tech Meet", items: ["Pathway, 14.0", "Dream11, 13.0"] },
+  { name: "Science contests", items: ["Punjab state topper, NSEP (physics)", "Second runner-up in chemistry, Mimamsa 2024"] },
+  { name: "JEE 2023", items: ["All India Rank 3254 in Advanced", "All India Rank 2471 in Main"] },
+];
 
 export const reasons = ["A full-time role from mid-2027", "An open-source project", "A hackathon team", "Just saying hi"];

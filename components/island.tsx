@@ -23,6 +23,7 @@ const views: Record<string, { art: ReactNode; line: ReactNode }> = {
   GitHub: { art: <span className="flex h-4 items-end gap-[2px]">{wave.map((h, i) => <motion.i key={i} className="block w-[3px] rounded-[1px] bg-gold" initial={{ height: 2 }} animate={{ height: 3 + h * 3.2 }} transition={{ delay: 0.1 + i * 0.05, type: "spring", stiffness: 300, damping: 14 }} />)}</span>, line: `${gh.total} in a year` },
   Systems: { art: <span className="font-mono text-gold">$<i className="blink ml-1 inline-block h-4 w-2 translate-y-[3px] bg-gold" /></span>, line: "from scratch" },
   Tools: { art: <span className="flex gap-[3px]">{[0, 1, 2].map((i) => <i key={i} className="typing block size-3 rounded-[3px] bg-gold" style={{ animationDelay: `${i * 0.17}s` }} />)}</span>, line: "press a key" },
+  Achievements: { art: <motion.svg viewBox="0 0 24 24" className="size-5 text-gold" fill="currentColor" animate={{ rotate: [0, 72], scale: [1, 1.15, 1] }} transition={{ duration: 1.2, repeat: Infinity, repeatDelay: 1.4 }}><path d="M12 2l3 6.6 7.1.8-5.3 4.8 1.5 7L12 17.6 5.700 21.200l1.500-7L1.900 9.400 9 8.600z" /></motion.svg>, line: "Codeforces Expert" },
   Contact: { art: <motion.span className="block origin-[70%_80%] text-lg" animate={{ rotate: [0, 18, -8, 18, -4, 0] }} transition={{ duration: 1.3, delay: 0.3, repeat: Infinity, repeatDelay: 2.4 }}>👋</motion.span>, line: <Clock /> },
 };
 

@@ -120,16 +120,27 @@ export default function Home() {
         </Section>
 
         <div id="tools" className="pt-28 sm:pt-40">
-          <h2 className="mb-6 text-3xl sm:text-4xl">Tools and scores</h2>
+          <h2 className="mb-6 text-3xl sm:text-4xl">Tools I use</h2>
           <Keyboard />
           <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {stack.map((s) => <div key={s.name}><dt className="font-hand text-xl text-gold">{s.name}</dt><dd className="mt-2">{s.items.join(", ")}</dd></div>)}
           </dl>
-          <div className="mt-16 grid gap-x-10 gap-y-10 sm:grid-cols-3">
-            {record.map((r) => <div key={r.what}><p className="font-display text-5xl font-medium"><Num v={r.value} d={r.decimals} /></p><p className="mt-2 font-semibold">{r.what}</p><p className="text-dim">{r.note}</p></div>)}
-          </div>
-          <ul className="mt-12 grid gap-2">{awards.map((a) => <li key={a}>{a}</li>)}</ul>
         </div>
+
+        <section id="achievements" className="scroll-mt-20 pt-28 sm:pt-40">
+          <div className="relative overflow-hidden rounded-[28px] bg-sheet px-6 py-12 sm:px-12 sm:py-16">
+            <div aria-hidden className="grid-paper absolute inset-0 [mask-image:linear-gradient(to_bottom_left,#000,transparent_60%)]" />
+            <div className="relative">
+              <h2 className="text-4xl sm:text-6xl">Achievements</h2>
+              <div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
+                {record.map((r) => <div key={r.what}><p className="font-display text-4xl font-medium text-gold sm:text-5xl"><Num v={r.value} d={r.decimals} /></p><p className="mt-2 text-lg font-semibold">{r.what}</p><p className="text-dim">{r.note}</p></div>)}
+              </div>
+              <dl className="mt-12 grid gap-x-8 gap-y-8 border-t-2 border-line pt-10 sm:grid-cols-2 lg:grid-cols-4">
+                {awards.map((a) => <div key={a.name}><dt className="font-hand text-xl text-gold">{a.name}</dt>{a.items.map((x) => <dd key={x} className="mt-1.5">{x}</dd>)}</div>)}
+              </dl>
+            </div>
+          </div>
+        </section>
 
         <section id="contact" className="pt-32 sm:pt-44">
           <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
