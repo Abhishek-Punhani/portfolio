@@ -1,4 +1,4 @@
-// Refreshes lib/github.json from public GitHub data. Runs before every build;
+// Refreshes lib/github.json and public/snake.svg from public GitHub data. Runs before every build;
 // if GitHub can't be reached, the last snapshot is kept.
 import { writeFile } from "node:fs/promises";
 const user = "Abhishek-Punhani";
@@ -31,4 +31,17 @@ try {
 } catch (e) {
   console.warn(`GitHub data not refreshed (${e.message}). Using the last snapshot.`);
   if (process.env.STATS_REQUIRED === "true") process.exit(1);
+}
+
+// The contribution snake from the profile README, in the site's colours. The last copy is kept if this fails.
+try {
+  const ink = { cb: "#ffffff0d", cs: "#5574f7", ce: "#23262e", c0: "#23262e", c1: "#54452a", c2: "#8a6c30", c3: "#c09439", c4: "#f0b840" };
+  const svg = await (await get(`https://raw.githubusercontent.com/${user}/${user}/output/github-contribution-grid-snake-dark.svg`)).text();
+  if (!svg.startsWith("<svg") || !svg.includes(":root{--cb:")) throw new Error("the snake's markup changed");
+  const out = svg.replace(/:root\{[^}]*\}/, `:root{${Object.entries(ink).map(([k, v]) => `--${k}:${v}`).join(";")}}`)
+    .replace("</style>", "@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>");
+  await writeFile(new URL("../public/snake.svg", import.meta.url), out);
+  console.log("GitHub: snake refreshed");
+} catch (e) {
+  console.warn(`Snake not refreshed (${e.message}). Using the last copy.`);
 }

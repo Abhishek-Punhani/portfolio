@@ -154,6 +154,8 @@ export default function Home() {
             </div>
             <SayHi />
           </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <figure className="mt-28"><img src="/snake.svg" width={880} height={192} loading="lazy" alt="A snake eating its way through a year of my GitHub contributions" className="mx-auto block h-auto w-full max-w-[1000px]" /><figcaption className="mt-2 text-center text-dim">Fed daily by my GitHub contributions.</figcaption></figure>
           <p className="mt-24 -rotate-3 text-center font-hand text-5xl font-bold text-gold">Abhishek</p>
         </section>
       </main>
